@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Google AI Studio App</title>
+    <script>
+      // Highly robust safeguard to prevent window.fetch read-only setter crashes in test/sandbox environments
+      (function() {
+        try {
+          var originalFetch = window.fetch;
+          if (originalFetch) {
+            try {
+              // Try to delete the existing property to clear any restrictive getter-only descriptors
+              delete window.fetch;
+            } catch(e) {}
+            
+            // Define as a plain writable and configurable data property
+            Object.defineProperty(window, 'fetch', {
+              value: originalFetch,
+              writable: true,
+              configurable: true,
+              enumerable: true
+            });
+          }
+        } catch (e) {
+          // Fallback: define getter/setter pair on window if direct writable definition fails
+          try {
+            var _fetchVal = window.fetch;
+            Object.defineProperty(window, 'fetch', {
+              get: function() { return _fetchVal; },
+              set: function(newFetch) { _fetchVal = newFetch; },
+              configurable: true,
+              enumerable: true
+            });
+          } catch (err) {
+            // As a final resort, if window itself is completely non-configurable, define getter/setter on prototype
+            try {
+              var proto = Object.getPrototypeOf(window) || Window.prototype;
+              if (proto) {
+                var _protoVal = window.fetch;
+                Object.defineProperty(proto, 'fetch', {
+                  get: function() { return _protoVal; },
+                  set: function(newFetch) { _protoVal = newFetch; },
+                  configurable: true,
+                  enumerable: true
+                });
+              }
+            } catch (protoErr) {
+              console.warn("Could not patch window.fetch safeguard:", protoErr);
+            }
+          }
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

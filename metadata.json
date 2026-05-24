@@ -1,0 +1,6 @@
+{
+  "name": "Bandarban Tour Satellite Map",
+  "description": "Interactive satellite map and comprehensive guide for Bandarban tours and treks from Dhaka and Mymensingh, showing roads, routes, distances, and Bangla directions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
